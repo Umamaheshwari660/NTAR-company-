@@ -1,0 +1,95 @@
+
+
+
+
+
+
+
+
+⚙️ Difference between Normal Function and Arrow Function
+Normal Function	                                 Arrow Function
+Uses the function keyword	                     Uses => (arrow) syntax
+Has its own this keyword	                     Doesn’t have its own this (it takes this from its parent scope)
+Can be used before
+ declaration (hoisted)                           Must be declared before use (not hoisted)
+
+
+ // Normal function
+function greet() {
+  return "Hello";
+}
+
+console.log(greet()); // Output: Hello
+
+// Arrow function
+const greetArrow = () => "Hello";
+
+console.log(greetArrow()); // Output: Hello
+
+
+2.⚛️ Difference between Redux and Context API
+
+Redux	
+Used for large applications	
+Has centralized store, reducers, and actions	
+
+Requires installing Redux library	
+Better for complex state logic	
+
+
+Context API
+Used for small or medium apps.
+Provides a simple global state without extra setup.
+Built-in feature in React.
+Easier for simple state sharing
+
+
+Simple answer to say:
+
+“Redux is mainly used for large-scale state management, while Context API is simpler and best for small projects.”
+
+
+🔍 Find all details of “Raju” from an array of objects in JS
+
+Example:
+
+const people = [
+  { name: "Raju", age: 25, city: "Chennai" },
+  { name: "Anu", age: 22, city: "Delhi" },
+  { name: "Raju", age: 30, city: "Bangalore" }
+];
+
+const result = people.filter(person => person.name === "Raju");
+console.log(result);
+
+
+Output:
+
+[
+  { name: "Raju", age: 25, city: "Chennai" },
+  { name: "Raju", age: 30, city: "Bangalore" }
+]
+
+
+Simple explanation to say:
+
+“I used the filter() method to get all objects where the name is ‘Raju’.”
+
+
+💡 Find all details of 'Raju' from array of objects (Simple Answer)
+
+Code:
+
+const people = [
+  { name: "Raju", age: 25 },
+  { name: "Anu", age: 22 },
+  { name: "Raju", age: 30 }
+];
+
+const result = people.filter(p => p.name === "Raju");
+console.log(result);
+
+
+Simple line to say:
+
+“I used the filter() method to find all objects where the name is ‘Raju’.”

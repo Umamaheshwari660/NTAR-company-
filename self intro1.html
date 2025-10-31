@@ -1,0 +1,168 @@
+1.Self Introduction
+Sample Answer:
+"Hello, I'm [Your Name]. I'm a frontend developer with experience in JavaScript, React, and modern web technologies. I enjoy building user-friendly applications and solving complex problems. I'm always eager to learn new technologies and take on challenging projects."
+
+2.Difference Between Normal Function and Arrow Function
+Simple Answer:
+
+this keyword: Normal functions have their own this, arrow functions use this from outside
+
+Arguments: Normal functions have arguments object, arrow functions don't
+
+Constructor: Normal functions can use new, arrow functions cannot
+
+Syntax: Arrow functions have shorter syntax
+
+Example:
+
+javascript
+// Normal function
+function add(a, b) {
+    return a + b;
+}
+
+console.log(add(5, 3)); // Output: 8
+console.log(add(10, 7)); // Output: 17
+
+
+
+// Arrow function
+const add = (a, b) => a + b;
+
+console.log(add(5, 3)); // Output: 8
+console.log(add(10, 7)); // Output: 17
+
+
+3.Difference Between Redux and Context
+Simple Answer:
+
+Redux: For big apps, has more setup but better tools and performance
+
+Context: Built into React, easier for small apps but can be slower
+
+When to use:
+
+Use Redux for large applications with complex state
+
+Use Context for simple global data like theme or user info
+
+<!-- Find "raju" in Array of Objects -->
+Solution:
+
+javascript
+const users = [
+    { id: 1, name: "raju", age: 25 },
+    { id: 2, name: "priya", age: 30 },
+    { id: 3, name: "raju", age: 28 }
+];
+
+// Find all users named "raju"
+const rajuUsers = users.filter(user => user.name === "raju");
+
+console.log(rajuUsers);
+// Output: 
+// [
+//   { id: 1, name: "raju", age: 25 },
+//   { id: 3, name: "raju", age: 28 }
+// ]
+
+
+4.About Projects & Redux Explanation
+Projects Answer:
+"I've worked on [number] projects using React. For example, I built [project name] where I used Redux for state management. It helped keep the data organized and made the app more predictable."
+
+5.Redux Simple Explanation:
+"Redux is like a global storage for your app. It has three main parts:
+
+Store - holds the state
+
+Actions - describe what happened
+
+Reducers - update the state
+
+Example:
+
+javascript
+// Action
+{ type: 'ADD_TODO', text: 'Learn Redux' }
+
+
+
+// Reducer
+function todos(state = [], action) {
+    if (action.type === 'ADD_TODO') {
+        return [...state, { text: action.text }];
+    }
+    return state;
+}
+
+output:[
+  { text: 'Learn Redux' }
+]
+
+
+
+
+Common Function Questions
+1. What is a Pure Function?
+Answer: A function that always gives same output for same input and has no side effects.
+
+Example:
+
+javascript
+// Pure function
+const add = (a, b) => a + b;
+
+// Not pure (has side effect)
+let result = 0;
+const impureAdd = (a, b) => {
+    result = a + b; // Changes outside variable
+    return result;
+};
+
+
+2. What is a Higher-Order Function?
+Answer: A function that takes another function as input or returns a function.
+
+Example:
+
+javascript
+// Higher-order function
+const multiplyBy = (number) => {
+    return (x) => x * number;
+}
+
+const double = multiplyBy(2);
+console.log(double(5)); // 10
+
+
+3. What is Closure?
+Answer: A function that remembers variables from where it was created.
+
+Example:
+
+javascript
+function createCounter() {
+    let count = 0;
+    return function() {
+        count++;
+        return count;
+    };
+}
+
+const counter = createCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2
+Interview Tips
+Speak clearly and confidently
+
+Give examples with code when possible
+
+Be honest if you don't know something
+
+Ask questions about the role
+
+Practice common questions beforehand
+
+Remember: Keep answers simple and to the point. Interviewers appreciate clear, concise responses!
+

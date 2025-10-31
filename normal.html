@@ -1,0 +1,181 @@
+2. Difference Between Normal Function and Arrow Function
+this Binding
+Normal Function: Has its own this context that depends on how the function is called
+Arrow Function: Inherits this from the parent scope (lexical scoping)
+
+Example:
+
+javascript
+const obj = {
+    name: "John",
+    
+    regularFunction: function() {
+        console.log(this.name); // "John" - refers to obj
+    },
+    
+    arrowFunction: () => {
+        console.log(this.name); // undefined - refers to window/global
+    }
+};
+
+obj.regularFunction(); // "John"
+obj.arrowFunction();   // undefined
+Constructor Usage
+Normal Function: Can be used as constructor with new keyword
+Arrow Function: Cannot be used as constructor
+
+Example:
+
+javascript
+// Normal function as constructor - WORKS
+function Person(name) {
+    this.name = name;
+}
+const person1 = new Person("Raju"); // Works fine
+
+// Arrow function as constructor - ERROR
+const PersonArrow = (name) => {
+    this.name = name;
+};
+// const person2 = new PersonArrow("Raju"); // TypeError: PersonArrow is not a constructor
+Arguments Object
+Normal Function: Has access to arguments object
+Arrow Function: No arguments object
+
+Example:
+
+javascript
+// Normal function
+function regularFunc(a, b) {
+    console.log(arguments); // Arguments(2) [1, 2]
+    console.log(arguments[0]); // 1
+}
+regularFunc(1, 2);
+
+// Arrow function
+const arrowFunc = (a, b) => {
+    // console.log(arguments); // ReferenceError: arguments is not defined
+    console.log(a, b); // Use parameters directly
+};
+arrowFunc(1, 2);
+Method Definition in Objects
+Normal Function: Suitable for object methods
+Arrow Function: Not suitable for object methods (due to this binding)
+
+Example:
+
+javascript
+const calculator = {
+    value: 10,
+    
+    // Works correctly
+    addRegular: function(num) {
+        this.value += num;
+        return this.value;
+    },
+    
+    // Problematic - 'this' doesn't refer to calculator
+    addArrow: (num) => {
+        // this.value += num; // Error - this.value is undefined
+        return this; // Refers to window/global, not calculator
+    }
+};
+
+console.log(calculator.addRegular(5)); // 15
+console.log(calculator.addArrow(5));   // Window object (or undefined in strict mode)
+Hoisting
+Normal Function: Function declarations are hoisted
+Arrow Function: Not hoisted (must be defined before use)
+
+Example:
+
+javascript
+// This works - function declaration is hoisted
+console.log(hoistedFunction()); // "I am hoisted"
+
+function hoistedFunction() {
+    return "I am hoisted";
+}
+
+// This doesn't work - arrow function is not hoisted
+// console.log(notHoisted()); // ReferenceError: Cannot access 'notHoisted' before initialization
+
+const notHoisted = () => {
+    return "I am not hoisted";
+};
+Syntax Differences
+Normal Function:
+
+javascript
+function functionName(parameters) {
+    // function body
+    return value;
+}
+
+const functionName = function(parameters) {
+    // function body
+    return value;
+};
+Arrow Function:
+
+javascript
+// Single parameter - parentheses optional
+const square = x => x * x;
+
+// Multiple parameters - parentheses required
+const add = (a, b) => a + b;
+
+// No parameters - parentheses required
+const greet = () => "Hello!";
+
+// Multi-line body - braces required
+const multiply = (a, b) => {
+    const result = a * b;
+    return result;
+};
+When to Use Which:
+Use Normal Functions when:
+
+You need to use this binding
+
+Defining object methods
+
+Need constructor functions
+
+Require arguments object
+
+Function needs to be hoisted
+
+Use Arrow Functions when:
+
+You want lexical this binding
+
+Writing short callback functions
+
+Functional programming (map, filter, reduce)
+
+When you don't need own this context
+
+For concise one-liner functions
+
+Example in React Components:
+
+javascript
+class MyComponent extends React.Component {
+    // Use normal function for methods that need 'this'
+    handleClick() {
+        console.log(this.props); // 'this' refers to component instance
+    }
+    
+    // Or use arrow functions to auto-bind 'this'
+    handleSubmit = () => {
+        console.log(this.props); // 'this' is correctly bound
+    }
+    
+    render() {
+        // Use arrow functions for callbacks
+        return this.props.items.map(item => (
+            <div key={item.id}>{item.name}</div>
+        ));
+    }
+}

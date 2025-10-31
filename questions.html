@@ -1,0 +1,223 @@
+<!-- React, JavaScript Interview Prep and Code Examples -->
+
+
+<!-- self introduction -->
+
+1.first of fall thankyou for giving this wonderful oppertunity to interuse my self.
+I am uma maheshwari I am from mahabubnagar but currently staying in Hyderabad in KPHB.
+comming to my family backgroung we are nuclear family of three members includeing my self .
+my mother name is alivelu
+my mother occupation is housewife.
+I have only one younger sister who is currently preparing for NEET longterm coatching.
+I completed my graguation in the stream of B.sc computer science.
+in NTR degree college for wommen's in palamuru university.in 2023 with 75%.
+and i completed my intermediate in the stream of (MPC) in 2020 with 65%.
+and i completed my schooling in Kakatiya model high school in 2018 with 73%.
+comming to my Technical skills I have the knowledge of HTML,CSS,JAVASCRIPT,REACT.
+reagrding my projects:
+HTML,CSS:protfolio website.
+javascript:Online candy store
+React:Movies app
+my goal is to get a good job in It sector is to get a good position where i come 
+to built my carrier thats all about.
+
+
+
+ 2. Difference Between Normal Function and Arrow Function
+Key Differences:
+
+Aspect	                  Normal Function	                             Arrow Function
+this binding               Has its own this context	                  Inherits this from parent scope
+Constructor                Can be used as constructor	              Cannot be used as constructor
+Arguments object	       Has arguments object	                      No arguments object
+Method definition	       Can be used as object method	              Not suitable for object methods
+Hoisting	               Function declarations are hoisted	      Not hoisted
+Code Examples:
+
+javascript
+// Normal function
+function regularFunc() {
+    console.log(this); // Own this context
+}
+
+// Arrow function
+const arrowFunc = () => {
+    console.log(this); // Inherits from parent
+};
+
+// Constructor usage
+function Person(name) { this.name = name; } // Works
+// const Person = (name) => { this.name = name; } // Error
+
+// Object method
+const obj = {
+    value: 10,
+    regular: function() { console.log(this.value); }, // Works
+    arrow: () => { console.log(this.value); } // undefined
+};
+
+
+3. Difference Between Redux and Context API
+Aspect	              Redux	                                 Context API
+Purpose	             Predictable state container	         Component tree data passing
+Complexity	         More boilerplate	                     Less boilerplate
+Performance	         Optimized re-renders	                 Can cause unnecessary re-renders
+Middleware	         Supports middleware (thunk, saga)	     No built-in middleware
+DevTools	         Excellent debugging tools	             Basic debugging
+Use Case	         Large, complex applications	         Simple to medium applications
+Learning Curve	     Steeper	                             Easier
+When to use which:
+
+Redux: Large apps, complex state logic, need time-travel debugging, middleware requirements
+
+Context: Simple theme/language settings, user authentication, avoiding prop drilling
+
+4. Find Unique Name "raju" in Array of Objects
+Solution:
+
+javascript
+// Sample array
+const users = [
+    { id: 1, name: "raju", age: 25, city: "Mumbai" },
+    { id: 2, name: "priya", age: 30, city: "Delhi" },
+    { id: 3, name: "raju", age: 28, city: "Bangalore" },
+    { id: 4, name: "amit", age: 35, city: "Chennai" }
+];
+
+// Method 1: Using filter (returns all Raju records)
+const rajuRecords = users.filter(user => user.name === "raju");
+console.log(rajuRecords);
+// Output: [{id: 1, name: "raju", age: 25, city: "Mumbai"}, {id: 3, name: "raju", age: 28, city: "Bangalore"}]
+
+// Method 2: Using find (returns first Raju record)
+const firstRaju = users.find(user => user.name === "raju");
+console.log(firstRaju);
+// Output: {id: 1, name: "raju", age: 25, city: "Mumbai"}
+
+// Method 3: Case-insensitive search
+const rajuCaseInsensitive = users.filter(user => 
+    user.name.toLowerCase() === "raju"
+);
+5. Projects & Redux Explanation
+About Projects (How to present):
+
+Structure: Problem → Solution → Technologies → Your Role → Results
+
+Example: "In my e-commerce project, we faced performance issues with product filtering. I implemented Redux for state management, which reduced loading time by 40% and made the state predictable."
+
+Redux Explanation:
+
+Core Concepts:
+
+javascript
+// Three Principles:
+1. Single Source of Truth (store)
+2. State is Read-Only (actions)
+3. Changes with Pure Functions (reducers)
+
+// Basic Implementation:
+import { createStore } from 'redux';
+
+// Actions
+const increment = () => ({ type: 'INCREMENT' });
+const decrement = () => ({ type: 'DECREMENT' });
+
+// Reducer
+const counterReducer = (state = { count: 0 }, action) => {
+    switch (action.type) {
+        case 'INCREMENT':
+            return { count: state.count + 1 };
+        case 'DECREMENT':
+            return { count: state.count - 1 };
+        default:
+            return state;
+    }
+};
+
+// Store
+const store = createStore(counterReducer);
+
+// Modern Redux Toolkit (Recommended):
+import { createSlice, configureStore } from '@reduxjs/toolkit';
+
+const counterSlice = createSlice({
+    name: 'counter',
+    initialState: { value: 0 },
+    reducers: {
+        incremented: state => { state.value += 1 },
+        decremented: state => { state.value -= 1 }
+    }
+});
+
+const store = configureStore({
+    reducer: counterSlice.reducer
+});
+Data Flow:
+
+Component dispatches action
+
+Store receives action
+
+Reducer processes action and returns new state
+
+Store updates state
+
+Components re-render with new state
+
+Additional Function Questions & Answers
+6. What are Higher-Order Functions?
+
+javascript
+// Functions that take functions as arguments or return functions
+const numbers = [1, 2, 3, 4, 5];
+
+// HOF examples
+const doubled = numbers.map(num => num * 2);
+const evens = numbers.filter(num => num % 2 === 0);
+const sum = numbers.reduce((acc, num) => acc + num, 0);
+
+// Custom HOF
+const multiplyBy = (factor) => (number) => number * factor;
+const double = multiplyBy(2);
+console.log(double(5)); // 10
+7. What are Pure Functions?
+
+javascript
+// Pure function - same input always gives same output, no side effects
+const pureAdd = (a, b) => a + b;
+
+// Impure function - has side effects
+let total = 0;
+const impureAdd = (a, b) => {
+    total = a + b; // Side effect
+    return total;
+};
+8. Closure Example
+
+javascript
+function createCounter() {
+    let count = 0; // Private variable
+    
+    return {
+        increment: () => ++count,
+        decrement: () => --count,
+        getCount: () => count
+    };
+}
+
+const counter = createCounter();
+console.log(counter.increment()); // 1
+console.log(counter.increment()); // 2
+Interview Tips:
+Be Confident: Speak clearly and maintain good posture
+
+Use Examples: Always provide code examples when explaining concepts
+
+Be Honest: If you don't know something, admit it but show willingness to learn
+
+Ask Questions: Prepare thoughtful questions about the company/role
+
+Practice: Rehearse your answers but don't memorize word-for-word
+
+Good luck with your interview! Remember to stay calm and think through each question carefully.
+
